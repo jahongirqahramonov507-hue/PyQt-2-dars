@@ -32,15 +32,20 @@ class MyWindow(QWidget):
         self.btn_8=QPushButton("8")
         self.btn_9=QPushButton("9")
         self.btn_0=QPushButton("0")
+        self.btn_0.setStyleSheet("background-color: skyblue;")
 
         self.btn_bolish=QPushButton("/")
         self.btn_qoshish=QPushButton("+")
         self.btn_kopaytirish=QPushButton("*")
         self.btn_ayrish=QPushButton("-")
         self.btn_barobar=QPushButton("=")
+        self.btn_barobar.setStyleSheet("background-color: green; color: white;")
+            
         self.btn_c=QPushButton("C")
+        self.btn_c.setStyleSheet("background-color: red; color: black")
 
         self.btn_backspace=QPushButton("⌫")
+        self.btn_backspace.setStyleSheet("background-color: orange; color: black")
         self.grid_minor_lay.addWidget(self.btn_backspace,0,2,1,2)
         self.grid_minor_lay.addWidget(self.btn_c,0,0,1,2)
         

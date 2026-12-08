@@ -221,274 +221,159 @@
 # win.show()
 # app.exec_()
 
+# from PyQt5.QtWidgets import QApplication, QWidget, QLabel, QPushButton, QVBoxLayout, QHBoxLayout, QMessageBox, QRadioButton
 
-# --------------------- VAZIFA ------------------------------------------------
+# class MyWindow(QWidget):
+#     def __init__(self):
+#         super().__init__()
 
+#         self.setStyleSheet("font-size:25px")
 
-from PyQt5.QtWidgets import QApplication, QWidget, QLabel,QGridLayout, QLineEdit, QPushButton, QVBoxLayout, QHBoxLayout,QMessageBox, QRadioButton, QComboBox,QListWidget
+#         self.v_main_lay = QVBoxLayout()
+#         self.h_btn_lay = QHBoxLayout()
 
+#         self.lbl = QLabel("WHICH CLUB IS THE BEST")
 
-class MyWindow(QWidget):
-    def __init__(self): 
-        super().__init__()
+#         self.r1 = QRadioButton("Paxtakor")
+#         self.r2 = QRadioButton("Neftchi")
+#         self.r3 = QRadioButton("Bunyodkor")
+#         self.r4 = QRadioButton("Nasaf")
 
-        self.setStyleSheet("font-size:25px")
+#         self.btn_check = QPushButton("Check")
+#         self.btn_check.clicked.connect(self.Check)
 
-        self.v_main_lay=QVBoxLayout()
+#         self.btn_exit = QPushButton("Exit")
+#         self.btn_exit.clicked.connect(exit)
 
-        self.edit_name=QLineEdit()
-        self.edit_name.setPlaceholderText("name...")
-        self.edit_second=QLineEdit()
-        self.edit_second.setPlaceholderText("second...")
-        self.edit_age=QLineEdit()
-        self.edit_age.setPlaceholderText("age...")
+#         self.h_btn_lay.addWidget(self.btn_check)
+#         self.h_btn_lay.addWidget(self.btn_exit)
 
-        self.h_jins_lay=QHBoxLayout()
+#         self.v_main_lay.addWidget(self.lbl)
+#         self.v_main_lay.addWidget(self.r1)
+#         self.v_main_lay.addWidget(self.r2)
+#         self.v_main_lay.addWidget(self.r3)
+#         self.v_main_lay.addWidget(self.r4)
+#         self.v_main_lay.addLayout(self.h_btn_lay)
 
-        self.lbl_jins=QLabel("Gender: ")
-        self.rm=QRadioButton("Male")
-        self.rw=QRadioButton("Female")
+#         self.setLayout(self.v_main_lay)
 
-        self.h_jins_lay.addWidget(self.lbl_jins)
-        self.h_jins_lay.addWidget(self.rm)
-        self.h_jins_lay.addWidget(self.rw)
+#     def Check(self):
+#         if self.r1.isChecked():
+#             QMessageBox.information(self, "info", "Correct")
+#         else:
+#             QMessageBox.critical(self, "error", "Incorrect")
 
-
-        self.hududlar = {
-    "Buxoro": [
-        "Romitan", "Olot", "Buxoro", "Vobkent", "G'ijduvon",
-        "Kogon", "Qorako'l", "Qorovulbozor", "Peshku",
-        "Jondor", "Shofirkon"
-    ],
-    "Samarqand": [
-        "Oqdaryo", "Bulung'ur", "Jomboy", "Ishtixon",
-        "Kattaqo'rg'on", "Qo'shrabot", "Narpay", "Payariq",
-        "Pastdarg'om", "Paxtachi", "Samarqand", "Nurobod",
-        "Urgut", "Tayloq"
-    ],
-   
-    "Andijon": [
-        "Oltinko'l", "Andijon", "Baliqchi", "Bo'ston",
-        "Buloqboshi", "Jalaquduq", "Izboskan", "Ulug'nor",
-        "Qo'rg'ontepa", "Asaka", "Marhamat", "Shahrixon",
-        "Paxtaobod", "Xo'jaobod"
-    ],
-
-
-    "Jizzax": [
-        "Arnasoy", "Baxmal", "G'allaorol", "Sharof Rashidov",
-        "Do'stlik", "Zomin", "Zarbdor", "Mirzacho'l",
-        "Zafarobod", "Paxtakor", "Forish", "Yangiobod"
-    ],
-
-    "Qashqadaryo": [
-        "Ko'kdala", "G'uzor", "Dehqonobod", "Qamashi",
-        "Qarshi", "Koson", "Kitob", "Mirishkor",
-        "Muborak", "Nishon", "Kasbi", "Chiroqchi",
-        "Shahrisabz", "Yakkabog'"
-    ],
-
-    "Navoiy": [
-        "Konimex", "Qiziltepa", "Navbahor", "Karmana",
-        "Nurota", "Tomdi", "Uchquduq", "Xatirchi"
-    ],
-
-    "Namangan": [
-        "Mingbuloq", "Kosonsoy", "Namangan", "Norin",
-        "Pop", "To'raqo'rg'on", "Uychi", "Uchqo'rg'on",
-        "Chortoq", "Chust", "Yangiqo'rg'on",
-        "Davlatobod", "Yangi Namangan"
-    ],
-
-    
-
-    "Surxondaryo": [
-        "Oltinsoy", "Angor", "Bandixon", "Boysun",
-        "Muzrabot", "Denov", "Jarqo'rg'on", "Qumqo'rg'on",
-        "Qiziriq", "Sariosiyo", "Termiz", "Uzun",
-        "Sherobod", "Sho'rchi"
-    ],
-
-    "Sirdaryo": [
-        "Oqoltin", "Boyovut", "Sayxunobod", "Guliston",
-        "Sardoba", "Mirzaobod", "Sirdaryo", "Xovos"
-    ],
-
-    "Toshkent viloyati": [
-        "Oqqo'rg'on", "Ohangaron", "Bekobod", "Bo'stonliq",
-        "Bo'ka", "Quyichirchiq", "Zangiota", "Yuqorichirchiq",
-        "Qibray", "Parkent", "Piskent", "O'rtachirchiq",
-        "Chinoz", "Yangiyo'l", "Toshkent"
-    ],
-
-    "Farg'ona": [
-        "Oltiariq", "Qo'shtepa", "Bog'dod", "Buvayda",
-        "Beshariq", "Quva", "Uchko'prik", "Rishton",
-        "So'x", "Toshloq", "O'zbekiston", "Farg'ona",
-        "Dang'ara", "Furqat", "Yozyovon"
-    ],
-
-    "Xorazm": [
-        "Bog'ot", "Gurlan", "Qo'shko'pir", "Urganch",
-        "Hazorasp", "Tuproqqal'a", "Xonqa", "Xiva",
-        "Shovot", "Yangiariq", "Yangibozor"
-    ],
-
-    "Toshkent shahri": [
-        "Uchtepa", "Bektemir", "Yunusobod", "Mirzo Ulug'bek",
-        "Mirobod", "Shayxontohur", "Olmazor", "Sergeli",
-        "Yakkasaroy", "Yashnobod", "Yangihayot", "Chilonzor"
-    ],
-    "Qoraqalpog'iston Respublikasi": [
-            "Amudaryo", "Beruniy", "Bo'zatov", "Qorao'zak",
-            "Kegeyli", "Qo'ng'irot", "Qanliko'l", "Mo'ynoq",
-            "Nukus", "Taxiatosh", "Taxtako'pir", "To'rtko'l",
-            "Xo'jayli", "Chimboy", "Shumanay", "Ellikqal'a"
-        ]
-    
-}
-
-        self.h_hudud1=QHBoxLayout()
-        self.lbl_shahar=QLabel("Region")
-        self.cmd_shahar=QComboBox()
-        self.cmd_shahar.addItems(self.hududlar.keys())
-        self.cmd_shahar.currentTextChanged.connect(self.tumanlar)
-        self.h_hudud1.addWidget(self.lbl_shahar)
-        self.h_hudud1.addWidget(self.cmd_shahar)
-
-        self.h_hudud2=QHBoxLayout()
-        self.cmd_tuman=QComboBox()
-        self.lbl_tuman=QLabel("District")
-        self.tumanlar()
-        
-        self.h_hudud2.addWidget(self.lbl_tuman)
-        self.h_hudud2.addWidget(self.cmd_tuman)
-
-        self.h_btn_lay=QHBoxLayout()
-        self.btn_submit=QPushButton("Submit")
-        self.btn_submit.clicked.connect(self.submiting)
-        self.btn_exit=QPushButton("Exit")
-        self.btn_exit.clicked.connect(exit)
-        self.h_btn_lay.addWidget(self.btn_submit)
-        self.h_btn_lay.addWidget(self.btn_exit)
-
-        self.v_main_lay.addWidget(self.edit_name)
-        self.v_main_lay.addWidget(self.edit_second)
-        self.v_main_lay.addWidget(self.edit_age)
-
-        self.v_main_lay.addLayout(self.h_jins_lay)
-        self.v_main_lay.addLayout(self.h_hudud1)
-        self.v_main_lay.addLayout(self.h_hudud2)
-        self.v_main_lay.addLayout(self.h_btn_lay)
-
-        self.setLayout(self.v_main_lay)
-
-    def submiting(self):
-        name=self.edit_name.text()
-        second=self.edit_second.text()
-
-        if name=="":
-            QMessageBox.warning(self,"Error", "Ismingizni kiritmadingiz🤨")
-            return
-
-        if second=="":
-            QMessageBox.warning(self,"Error", "Familiyangizni kiritmadingiz🤔")
-            return
-     
-        age=self.edit_age.text()
-        if not age.isdecimal():
-            QMessageBox.warning(self, "Error", "Yoshga raqam kiriting🤓")
-            return
-        if not 1<= int(age)<=120:
-            QMessageBox.warning(self, "Error", "Yosh 1-120 oralig'ida bo'lishi kerak(👶-🧓)")
-            return
-
-
-
-        if self.rm.isChecked():
-            jins="Male"
-        
-        elif self.rw.isChecked():
-            jins="Female"
-        else: 
-            jins="Tanlanmagan"
-        viloyat=self.cmd_shahar.currentText()
-        tuman=self.cmd_tuman.currentText()
-
-        self.msg=QMessageBox()
-        self.msg.setIcon(QMessageBox.Information)
-        self.msg.setText(f"""Assalomu aleykum! 😊 
-Name: {name}
-Second: {second}
-Age: {age}
-Gender: {jins}
-Region: {viloyat}
-District: {tuman}
-
-Malumotlar saqlandi.
-Foydalanganingiz uchun rahmat!🤝""")  
-        self.msg.buttonClicked.connect(self.tozalash)
-
-      
-        self.msg.exec_()   
-
-    def tozalash(self):
-        self.edit_age.clear()
-        self.edit_name.clear()
-        self.edit_second.clear()
-
-    def tumanlar(self):
-        self.cmd_tuman.clear()
-        self.cmd_tuman.addItems(self.hududlar[self.cmd_shahar.currentText()])
-
-
-
-app=QApplication([])
-win=MyWindow()
-
-win.show()
-app.exec_()
-
-
-
-#  ---------------------- currentTextChanged va currentText ni ishlatishni o'rganganman ------------------------------------
-
-
-       
-#         self.mevalar = {
-#     "Olma": 5000,
-#     "Anor": 8000,
-#     "Banan": 15000,
-#     "Uzum": 12000
-# }
-#         self.lbl=QLabel("Narx")
-#         self.cmd=QComboBox()
-
-#         self.cmd.addItems(self.mevalar.keys())
-#         self.cmd.currentTextChanged.connect(self.yozish)
-
-#     def yozish(self):
-#         meva=self.cmd.currentText()
-#         self.lbl.setText(str(self.mevalar[meva]))
+# app = QApplication([])
+# win = MyWindow()
+# win.show()
+# app.exec_()
 
 
 
 
 
 
-#         self.telefonlar = {
-#     "Apple": ["iPhone 13", "iPhone 14", "iPhone 15"],
-#     "Samsung": ["S23", "S24", "S25"],
-#     "Xiaomi": ["Redmi 12", "Redmi 13", "Redmi 14"]
-# }
-#         self.cmd=QComboBox()
-#         self.cmd.addItems(self.telefonlar.keys())
-#         self.cmd.currentTextChanged.connect(self.yozish)
+# from PyQt5.QtWidgets import QApplication, QWidget, QLabel, QLineEdit, QPushButton, QVBoxLayout, QHBoxLayout, QMessageBox, QCheckBox
 
+# class MyWindow(QWidget):
+#     def __init__(self):
+#         super().__init__()
 
-#         self.cmd_model=QComboBox()
+#         self.setStyleSheet("font-size: 25px")
 
-       
-#     def yozish(self):
-#         self.cmd_model.clear()
-#         self.cmd_model.addItems(self.telefonlar[self.cmd.currentText()])
+#         self.v_main_lay = QVBoxLayout()
+#         self.h_btn_lay = QHBoxLayout()
+
+#         self.lbl = QLabel("Moshina Bozor")
+
+#         self.c1 = QCheckBox("Audi -> $125000")
+#         self.c2 = QCheckBox("RR -> $500000")
+#         self.c3 = QCheckBox("Buggati -> $1500000")
+#         self.c4 = QCheckBox("Bentley -> $250000")
+#         self.c5 = QCheckBox("Porsche -> $400000")
+#         self.c6 = QCheckBox("Ferrari -> $1500000")
+#         self.c7 = QCheckBox("Lamborghini -> $800000")
+#         self.c8 = QCheckBox("Nissan GTR -> $450000")
+#         self.c9 = QCheckBox("Range Rover -> $350000")
+#         self.c10 = QCheckBox("Matiz -> $1500")
+#         self.lst = [self.c1, self.c2, self.c3, self.c4, self.c5,
+#                     self.c6, self.c7, self.c8, self.c9, self.c10]
+
+#         self.btn_ok = QPushButton("OK")
+#         self.btn_ok.clicked.connect(self.Ok)
+
+#         self.btn_back = QPushButton("<<<")
+#         self.btn_back.clicked.connect(self.Back)
+#         self.btn_back.hide()
+
+#         self.btn_buy = QPushButton("Buy")
+#         self.btn_buy.clicked.connect(self.Buy)
+#         self.btn_buy.hide()
+
+#         self.btn_exit = QPushButton("Exit")
+#         self.btn_exit.clicked.connect(exit)
+
+#         self.h_btn_lay.addWidget(self.btn_ok)
+#         self.h_btn_lay.addWidget(self.btn_back)
+#         self.h_btn_lay.addWidget(self.btn_buy)
+#         self.h_btn_lay.addWidget(self.btn_exit)
+
+#         self.v_main_lay.addWidget(self.lbl)
+#         for cb in self.lst:
+#             self.v_main_lay.addWidget(cb)
+#         self.v_main_lay.addLayout(self.h_btn_lay)
+
+#         self.setLayout(self.v_main_lay)
+
+#     def Ok(self):
+#         self.btn_ok.hide()
+#         self.btn_back.show()
+#         self.btn_buy.show()
+
+#         self.sum = 0
+
+#         for cb in self.lst:
+#             if cb.isChecked():
+#                 self.sum += int(cb.text().split('$')[1])
+#             else:
+#                 cb.hide()
+
+#         self.lbl.setText(f"Sizdan ${self.sum}")
+
+#     def Back(self):
+#         self.btn_back.hide()
+#         self.btn_buy.hide()
+#         self.btn_ok.show()
+
+#         self.lbl.setText("Moshina Bozor")
+
+#         for cb in self.lst:
+#             cb.show()
+
+#     def Buy(self):
+#         if self.sum==0:
+#             habar = "Tashrifingiz uchun rahmat"
+#         else:
+#             habar = "Haridingiz uchun rahmat"
+
+#         self.msg = QMessageBox()
+#         self.msg.setText(habar)
+#         self.msg.setIcon(QMessageBox.Information)
+#         self.msg.buttonClicked.connect(self.Test)
+#         self.msg.exec_()
+
+#     def Test(self):
+#         self.lbl.setText("Moshina Bozor")
+
+#         for cb in self.lst:
+#             cb.show()
+#             cb.setChecked(False)
+
+#         self.btn_back.hide()
+#         self.btn_buy.hide()
+#         self.btn_ok.show()
+
+# app = QApplication([])
+# win = MyWindow()
+# win.show()
+# app.exec_()
